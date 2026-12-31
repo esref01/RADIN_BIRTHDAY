@@ -1,0 +1,177 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #050505, #1a0010, #080808);
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+h1 {
+    font-size: 42px;
+    letter-spacing: 5px;
+    color: #ff1744;
+    text-shadow: 0 0 20px #ff1744;
+}
+
+h2 {
+    font-size: 65px;
+    margin-top: 20px;
+    letter-spacing: 8px;
+}
+
+body > p {
+    margin-top: 25px;
+    color: #aaa;
+    font-size: 18px;
+}
+
+button {
+    cursor: pointer;
+}
+
+#surpriseBtn {
+    margin-top: 40px;
+    padding: 15px 35px;
+    background: #ff1744;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    box-shadow: 0 0 20px #ff1744;
+}
+
+#surpriseMessage {
+    display: none;
+    margin-top: 30px;
+    font-size: 24px;
+    color: #ff1744;
+}
+
+.final-message {
+    display: none;
+    max-width: 500px;
+    margin: 35px 20px;
+    padding: 25px;
+    border: 1px solid #ff1744;
+    border-radius: 12px;
+    background: rgba(255, 23, 68, 0.08);
+}
+
+.final-message h3 {
+    color: gold;
+    margin: 15px 0;
+}
+
+.final-message p {
+    line-height: 2;
+    color: white;
+}
+
+.star {
+    position: fixed;
+    top: -20px;
+    color: gold;
+    font-size: 20px;
+    pointer-events: none;
+    animation: fall 5s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.firework {
+    position: fixed;
+    font-size: 28px;
+    pointer-events: none;
+    animation: explode 1.5s ease-out forwards;
+    z-index: 999;
+}
+
+@keyframes explode {
+    0% {
+        opacity: 1;
+        transform: scale(0.3);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(3) translateY(-80px);
+    }
+}
+
+#welcome {
+    position: fixed;
+    inset: 0;
+    background: #050505;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+#welcome h1 {
+    color: #ff1744;
+    letter-spacing: 8px;
+}
+
+#welcome h2 {
+    font-size: 65px;
+    color: white;
+}
+
+#welcome p {
+    color: #999;
+    letter-spacing: 4px;
+}
+
+#enterBtn {
+    margin-top: 35px;
+    padding: 15px 35px;
+    background: transparent;
+    border: 1px solid #ff1744;
+    color: white;
+    letter-spacing: 3px;
+}
+
+#welcome.hide {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s;
+}
+
+#countdown {
+    display: none;
+    color: #ff1744;
+    font-size: 90px;
+    font-weight: bold;
+    text-shadow: 0 0 25px #ff1744;
+    margin-top: 30px;
+    animation: countdownPulse 1s ease-in-out;
+}
+
+@keyframes countdownPulse {
+    0% {
+        opacity: 0;
+        transform: scale(2);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
